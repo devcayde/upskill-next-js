@@ -1,12 +1,6 @@
 import Login from "./@login/page";
 
-export default function ComplexDashboardLayout({
-  children,
-  users,
-  revenue,
-  notifications,
-  login,
-}: {
+export default function ComplexDashboardLayout(props: {
   children: React.ReactNode;
   users: React.ReactNode;
   revenue: React.ReactNode;
@@ -17,16 +11,16 @@ export default function ComplexDashboardLayout({
 
   return isLoggedIn ? (
     <div>
-      <div>{children}</div>
+      <div>{props.children}</div>
       <div style={{ display: "flex" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div>{users}</div>
-          <div>{revenue}</div>
+          <div>{props.users}</div>
+          <div>{props.revenue}</div>
         </div>
-        <div style={{ display: "flex", flex: 1 }}>{notifications}</div>
+        <div style={{ display: "flex", flex: 1 }}>{props.notifications}</div>
       </div>
     </div>
   ) : (
-    login
+    props.login
   );
 }
