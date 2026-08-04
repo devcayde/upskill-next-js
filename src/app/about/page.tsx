@@ -3,5 +3,6 @@ export const metadata = {
 };
 
 export default function About() {
+  console.log("About server components");
   return <div>About Us</div>;
 }
