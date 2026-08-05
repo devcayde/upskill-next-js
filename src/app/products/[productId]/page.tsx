@@ -2,6 +2,10 @@ import { Metadata } from "next";
 
 type Props = { params: Promise<{ productId: string }> };
 
+export async function generateStaticParams() {
+  return [{ productId: "1" }, { productId: "2" }, { productId: "3" }];
+}
+
 export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
@@ -11,5 +15,12 @@ export const generateMetadata = async ({
 
 export default async function ProductDetails({ params }: Props) {
   const { productId } = await params;
-  return <div>Product Details for {productId}</div>;
+  return (
+    <div>
+      <h1>
+        Product Details for {productId} rendered at{" "}
+        {new Date().toLocaleTimeString()}
+      </h1>
+    </div>
+  );
 }
