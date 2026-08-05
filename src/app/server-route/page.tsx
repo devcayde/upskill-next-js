@@ -1,6 +1,4 @@
-
-
-import { serverSideFunction } from "@/utils/server-utlis";
+import { serverSideFunction } from "@/utils/server-utils";
 
 export default function ServerRoutePage() {
   const result = serverSideFunction();
