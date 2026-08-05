@@ -1,8 +1,9 @@
-"use-client";
+"use client";
 
-import { serverSideFunction } from "@/utils/server-utlis";
+import { useTheme } from "@/components/theme-provider";
 
 export default function ClientRoutePage() {
-  const result = serverSideFunction();
-  return <h1>Client Route {result}</h1>;
+  const theme = useTheme();
+
+  return <h1 style={{ color: theme.colors.primary }}>Client Route </h1>;
 }

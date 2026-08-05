@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-
+import { ThemeProvider } from "@/components/theme-provider";
 import { ErrorWrapper } from "./error-wrapper";
 
 export const metadata: Metadata = {
@@ -17,20 +17,22 @@ export default function MarketingLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-full flex flex-col">
-        <header style={{ backgroundColor: "lightblue" }}>
-          <p>Header</p>
-        </header>
-        <ErrorWrapper>{children}</ErrorWrapper>
-        <footer
-          style={{
-            backgroundColor: "ghostwhite",
-            padding: "1rem",
-          }}
-        >
-          <p>Footer</p>
-        </footer>
-      </body>
+      <ThemeProvider>
+        <body className="min-h-full flex flex-col">
+          <header style={{ backgroundColor: "lightblue" }}>
+            <p>Header</p>
+          </header>
+          <ErrorWrapper>{children}</ErrorWrapper>
+          <footer
+            style={{
+              backgroundColor: "ghostwhite",
+              padding: "1rem",
+            }}
+          >
+            <p>Footer</p>
+          </footer>
+        </body>
+      </ThemeProvider>
     </html>
   );
 }
