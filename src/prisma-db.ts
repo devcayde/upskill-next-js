@@ -1,6 +1,16 @@
 import prisma from "./lib/prisma";
 
-export async function getProducts() {
+export async function getProducts(query?: string) {
+  if (query) {
+    return prisma.product.findMany({
+      where: {
+        OR: [
+          { title: { contains: query, mode: "insensitive" } },
+          { description: { contains: query, mode: "insensitive" } },
+        ],
+      },
+    });
+  }
   return prisma.product.findMany();
 }
 

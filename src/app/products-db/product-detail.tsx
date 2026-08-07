@@ -1,6 +1,7 @@
 "use client";
 
 import { removeProduct } from "@/actions/products";
+import Form from "next/form";
 import Link from "next/link";
 import { useOptimistic } from "react";
 
@@ -36,11 +37,11 @@ export default function ProductDetail({ products }: { products: Product[] }) {
           </h2>
           <p>{product.description}</p>
           <p className="text-lg font-medium">{product.price}</p>
-          <form action={removeProductById.bind(null, product.id)}>
+          <Form action={removeProductById.bind(null, product.id)}>
             <button type="submit" className="bg-red-500 text-black">
               Delete
             </button>
-          </form>
+          </Form>
         </li>
       ))}
     </ul>
