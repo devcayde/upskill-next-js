@@ -1,3 +1,4 @@
+import { removeProduct } from "@/actions/products";
 import { getProducts } from "@/prisma-db";
 import Link from "next/link";
 
@@ -23,6 +24,11 @@ export default async function ProductsPrismaDBPage() {
           </h2>
           <p>{product.description}</p>
           <p className="text-lg font-medium">{product.price}</p>
+          <form action={removeProduct.bind(null, product.id)}>
+            <button type="submit" className="bg-red-500 text-black">
+              Delete
+            </button>
+          </form>
         </li>
       ))}
     </ul>
